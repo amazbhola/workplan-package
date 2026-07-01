@@ -1,0 +1,73 @@
+{
+    "name": "workplanner/work-planner",
+    "type": "library",
+    "description": "Construction work planning engine with CPM scheduling, Gantt charts, and host-integratable HTTP controllers",
+    "keywords": [
+        "work-planner",
+        "construction",
+        "scheduling",
+        "gantt",
+        "critical-path",
+        "project-management",
+        "cpm",
+        "planning"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "WorkPlanner Team",
+            "email": "team@workplanner.example"
+        }
+    ],
+    "homepage": "https://github.com/workplanner/work-planner",
+    "support": {
+        "issues": "https://github.com/workplanner/work-planner/issues",
+        "source": "https://github.com/workplanner/work-planner"
+    },
+    "require": {
+        "php": "^8.3"
+    },
+    "require-dev": {
+        "illuminate/support": "^11.0|^12.0"
+    },
+    "suggest": {
+        "dompdf/dompdf": "Required for PDF project exports in host integrations (^3.0)",
+        "phpoffice/phpspreadsheet": "Required for Excel project exports in host integrations (^5.8)",
+        "illuminate/support": "Required for Laravel package auto-discovery (^11.0|^12.0)"
+    },
+    "autoload": {
+        "psr-4": {
+            "WorkPlanner\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WorkPlanner\\Tests\\": "tests/"
+        }
+    },
+    "bin": [
+        "bin/workplanner-install"
+    ],
+    "scripts": {
+        "test": "php tests/WorkPlannerGenerateTest.php",
+        "validate": "composer validate --strict"
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.0-dev"
+        },
+        "laravel": {
+            "providers": [
+                "WorkPlanner\\Laravel\\WorkPlannerServiceProvider"
+            ]
+        },
+        "workplanner": {
+            "provider": "WorkPlanner\\WorkPlannerServiceProvider"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

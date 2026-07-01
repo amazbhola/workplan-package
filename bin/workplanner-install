@@ -1,0 +1,65 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Publish Work Planner package files to a host application.
+ *
+ * Usage:
+ *   php vendor/workplanner/work-planner/bin/workplanner-install
+ *   php vendor/workplanner/work-planner/bin/workplanner-install --tag=workplanner-config
+ *   php vendor/workplanner/work-planner/bin/workplanner-install --force
+ */
+
+$autoloads = [
+    __DIR__ . '/../vendor/autoload.php',
+    __DIR__ . '/../../../autoload.php',
+];
+
+foreach ($autoloads as $autoload) {
+    if (is_file($autoload)) {
+        require $autoload;
+        break;
+    }
+}
+
+$hostBase = getcwd() ?: dirname(__DIR__, 4);
+$tag = null;
+$force = false;
+
+foreach (array_slice($argv, 1) as $arg) {
+    if ($arg === '--force') {
+        $force = true;
+        continue;
+    }
+
+    if (str_starts_with($arg, '--tag=')) {
+        $tag = substr($arg, 6);
+    }
+}
+
+use WorkPlanner\PackageInstaller;
+use WorkPlanner\WorkPlannerServiceProvider;
+
+$installer = new PackageInstaller($hostBase);
+
+if ($tag !== null) {
+    $count = $installer->publish($tag, $force);
+    echo "Published {$count} file(s) for tag {$tag}.\n";
+} else {
+    echo "Publish tags:\n";
+    foreach ($installer->tags() as $publishTag) {
+        echo "  - {$publishTag}\n";
+    }
+    echo "\n";
+
+    $count = $installer->publishAll($force);
+    echo "Published {$count} file(s) across all tags.\n";
+}
+
+foreach ($installer->publishedFiles() as $file) {
+    echo "  -> {$file}\n";
+}
+
+exit(0);
